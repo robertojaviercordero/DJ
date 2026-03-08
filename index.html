@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios DJ - DJJAVICORDERO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f0f0f;
+            color: white;
+            padding: 15px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header img {
+            width: 120px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            color: #6fa8dc; /* azul suave */
+            font-size: 24px;
+        }
+        .header p {
+            color: #cccccc;
+        }
+        .selector {
+            margin: 20px 0;
+        }
+        .selector button,
+        .contacto button {
+            width: 100%;
+            padding: 18px;
+            margin: 5px 0;
+            background-color: #3a6ea5; /* azul principal */
+            color: #0f0f0f; /* texto igual al fondo general */
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .selector button:hover,
+        .contacto button:hover {
+            background-color: #2c4f7a; /* azul más oscuro al pasar el mouse */
+        }
+        .servicio {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .servicio.activo {
+            display: block;
+        }
+        .servicio h2 {
+            color: #6fa8dc; /* azul suave */
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .servicio p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .precio {
+            color: #30BF31;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .contacto {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .contacto h2 {
+            color: #6fa8dc; /* azul suave */
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .contacto input, .contacto textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: #2d2d2d;
+            color: white;
+            font-size: 16px;
+font-family: Arial, sans-serif;
+        }
+        .whatsapp-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        .whatsapp-link a {
+            color: #25d366;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://i.postimg.cc/WbZGvh68/Whats-App-Image-2026-03-07-at-18-54-28.jpg" alt="Logo DJ">
+        <h1>DJJAVICORDERO - DJ Profesional</h1>
+        <p>Buenos Aires, 🇦🇷 • Sonido de alta calidad para tu evento</p>
+    </div>
+
+    <div class="selector">
+        <h3 style="text-align:center; margin-bottom:10px;">Elegí el tipo de fiesta</h3>
+        <button onclick="mostrarServicio('pequena')">🎉 Fiesta Pequeña (menos de 50 personas)</button>
+        <button onclick="mostrarServicio('mediana')">🥳 Fiesta Mediana (50-150 personas)</button>
+        <button onclick="mostrarServicio('grande')">🔥 Fiesta Grande (más de 150 personas)</button>
+    </div>
+
+    <div id="pequena" class="servicio activo">
+        <h2>Fiesta Pequeña</h2>
+        <p><strong>Equipo:</strong> 2 parlantes activos + mezclador profesional, luces y efectos varios, máquina de humo, micrófonos inalámbricos</p>
+        <p><strong>Duración:</strong> Hasta 8 horas + preparación</p>
+        <p><strong>Extras:</strong> Proyector y pantalla 120´</p>
+        <p class="precio">Precio: A coordinar (reserva con seña)</p>
+    </div>
+
+    <div id="mediana" class="servicio">
+        <h2>Fiesta Mediana</h2>
+        <p><strong>Equipo:</strong> 4 bafles + mezclador profesional, luces y efectos varios, máquina de humo, micrófonos inalámbricos</p>
+        <p><strong>Duración:</strong> Hasta 8 horas + preparación</p>
+        <p><strong>Extras:</strong> Proyector y pantalla 120´</p>
+        <p class="precio">Precio: A coordinar (reserva con seña)</p>
+    </div>
+
+    <div id="grande" class="servicio">
+        <h2>Fiesta Grande</h2>
+        <p><strong>Equipo:</strong> 4 bafles + 2 subwoofer 15´ + mezclador profesional, luces y efectos varios, máquina de humo, micrófonos inalámbricos</p>
+        <p><strong>Duración:</strong> Hasta 8 horas + preparación</p>
+        <p><strong>Extras:</strong> Proyector y pantalla 120´</p>
+        <p class="precio">Precio: A coordinar (reserva con seña)</p>
+    </div>
+
+    <div class="contacto">
+        <h2>📩 ¡Contactame Ahora!</h2>
+        <form action="https://formsubmit.co/roberto.javier.cordero@hotmail.com" method="POST">
+            <input type="text" name="nombre" placeholder="Tu Nombre" required>
+            <input type="email" name="email" placeholder="Tu Email" required>
+            <input type="tel" name="telefono" placeholder="Tu Celular" required>
+            <input type="text" name="tipo-fiesta" placeholder="Tipo de evento que buscas" required>
+            <textarea name="mensaje" rows="3" placeholder="Contame más de tu evento (fecha, lugar, tema)"></textarea>
+            <button type="submit">Enviar Solicitud</button>
+        </form>
+        <div class="whatsapp-link">
+            <p>O escribime directamente por WhatsApp:</p>
+            <a href="https://wa.me/541137840509?text=Hola! Quiero consultar sobre los servicios de DJ para mi fiesta" target="_blank">📱 Chatear por WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        function mostrarServicio(id) {
+            const servicios = document.querySelectorAll('.servicio');
+            servicios.forEach(serv => serv.classList.remove('activo'));
+            document.getElementById(id).classList.add('activo');
+        }
+    </script>
+</body>
+</html>
